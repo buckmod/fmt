@@ -1,0 +1,14 @@
+[cells]
+root = .
+buckmod = .buckmod/buckmod
+prelude = prelude
+toolchains = toolchains
+none = none
+
+[external_cells]
+buckmod = bundled
+prelude = bundled
+
+[cell_mappings]
+buckmod = root
+prelude = toolchains,config=prelude,ovr_config=prelude,fbcode=none,fbcode_macros=none,fbsource=none,buck=none

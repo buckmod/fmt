@@ -1,0 +1,38 @@
+cxx_binary(
+    name = "compiled",
+    srcs = ["compiled.cc"],
+    deps = ["fmt//:fmt"],
+)
+
+cxx_binary(
+    name = "shared",
+    srcs = ["compiled.cc"],
+    link_style = "shared",
+    deps = ["fmt//:fmt"],
+)
+
+cxx_binary(
+    name = "header",
+    srcs = ["header.cc"],
+    deps = ["fmt//:fmt-header-only"],
+)
+
+cxx_binary(
+    name = "c",
+    srcs = ["c.c"],
+    deps = ["fmt//:fmt-c"],
+)
+
+cxx_module_binary(
+    name = "module",
+    srcs = ["module.cc"],
+    deps = ["fmt//:fmt-module"],
+)
+
+[
+    sh_test(
+        name = name + "-test",
+        test = ":" + name,
+    )
+    for name in ["compiled", "shared", "header", "c", "module"]
+]
