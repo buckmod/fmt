@@ -12,7 +12,7 @@ cleanup() {
     rm -rf "$work"
 }
 trap cleanup EXIT
-copier copy --trust --defaults --vcs-ref v0.7.2 gh:buckmod/buck2-cpp-starter "$work/consumer"
+copier copy --trust --defaults --vcs-ref v0.7.3 gh:buckmod/buck2-cpp-starter "$work/consumer"
 cd "$work/consumer"
 
 if [[ $# == 0 ]]; then
